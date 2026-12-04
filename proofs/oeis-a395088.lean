@@ -45,9 +45,11 @@ lemma predicted_prefix {u : List Bool} (hu : LimitPrefix u) :
   · exact ⟨[false, false] ++ expand (expand v), by simp [expand, List.append_assoc]⟩
   · exact ⟨expand (expand v), by simp [expand, List.append_assoc]⟩
 
-theorem solution :
-    (∀ n : ℕ, ∃ u : List Bool, u.length = n ∧ LimitPrefix u) ∧
-    (∀ u : List Bool, LimitPrefix u → LimitPrefix (predicted u)) := by
+end OMA.S_oeis_a395088
+
+-- same proof as the merged one, with the restated theorem replaced by the statement itself
+open OMA.S_oeis_a395088 in
+theorem OMA.solution : type_of% @OMA.S_oeis_a395088.main := by
   refine ⟨?_, fun _ => predicted_prefix⟩
   intro n
   induction n with
@@ -56,8 +58,3 @@ theorem solution :
     obtain ⟨u, hl, hu⟩ := ih
     obtain ⟨b, hb⟩ := extend hu
     exact ⟨u++[b], by simp [hl], hb⟩
-
-end OMA.S_oeis_a395088
-
-theorem OMA.solution : type_of% @OMA.S_oeis_a395088.main :=
-  OMA.S_oeis_a395088.solution
